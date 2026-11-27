@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-center: #f4f0e8;
+    --paper-edge: #e7e0d2;
+    --ink-primary: #262320;
+    --ink-muted: #787168;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper-center);
+    background-image: radial-gradient(
+      ellipse 80% 75% at 50% 48%,
+      var(--paper-center) 0%,
+      #efeae0 58%,
+      var(--paper-edge) 100%
+    );
+    background-attachment: fixed;
+    color: var(--ink-primary);
+    font-family:
+      "Noto Serif SC", "Songti SC", "PingFang SC", "Hiragino Sans GB",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family:
+    "Cormorant Garamond", "Didot", "Bodoni MT", "Baskerville", "Georgia",
+    "Times New Roman", "Noto Serif SC", serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
