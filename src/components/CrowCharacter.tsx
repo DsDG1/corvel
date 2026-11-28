@@ -7,7 +7,9 @@ import {
   type Transition,
 } from 'motion/react'
 
+import { getAlbumContent } from '../data/bdContent'
 import type { CrowHotspot } from '../data/crowDialogue'
+import { useLocale } from '../i18n/LocaleContext'
 
 import headBaseImg from '../assets/crow-parts/head-base.webp'
 import eyeLeftIrisImg from '../assets/crow-parts/eye-left-iris.webp'
@@ -31,6 +33,10 @@ export interface CrowCharacterProps {
   limiterGuardLevel: number
   interactive: boolean
   onInteract: (zone: CrowHotspot) => void
+  /** Override rendered width class (defaults to full cover-stage size) */
+  sizeClassName?: string
+  /** Starting drop height in px on mount (defaults to -330 for cover stage) */
+  initialDropY?: number
 }
 
 const LEFT_SCLERA_POINTS =
@@ -88,7 +94,11 @@ export function CrowCharacter({
   limiterGuardLevel,
   interactive,
   onInteract,
+  sizeClassName = 'w-[min(64vw,38dvh,310px)] sm:w-[min(48vw,365px)]',
+  initialDropY = -330,
 }: CrowCharacterProps) {
+  const { locale } = useLocale()
+  const { ui } = getAlbumContent(locale)
   const uid = useId().replace(/:/g, '')
   const leftClipId = `crow-eye-l-${uid}`
   const rightClipId = `crow-eye-r-${uid}`
@@ -419,9 +429,9 @@ export function CrowCharacter({
 
   return (
     <motion.div
-      className="relative block w-[min(70vw,330px)] select-none sm:w-[min(48vw,365px)]"
+      className={`relative block select-none ${sizeClassName}`}
       style={{ transformOrigin: '50% 96%' }}
-      initial={{ x: 0, y: -330, opacity: 0, scaleX: 0.92, scaleY: 1.09, rotate: -6 }}
+      initial={{ x: 0, y: initialDropY, opacity: 0, scaleX: 0.92, scaleY: 1.09, rotate: -6 }}
       animate={outerAnimate}
       transition={outerTransition}
     >
@@ -455,7 +465,7 @@ export function CrowCharacter({
           pointerEvents={interactive ? 'all' : 'none'}
           role="button"
           tabIndex={interactive ? 0 : -1}
-          aria-label="轻点小乌鸦 Corvel"
+          aria-label={ui.cover.crowBodyAria}
           className={`${hotspotCursor} pointer-events-auto focus:outline-none`}
           onClick={() => triggerZone('body')}
           onKeyDown={handleKeyActivate('body')}
@@ -479,12 +489,12 @@ export function CrowCharacter({
           <RigBone cx={245} cy={520} animate={leftWingAnimate} transition={wingTransition}>
             <image href={wingLeftImg} width="815" height="1116" className="pointer-events-none" />
             <polygon
-              points="76,612 158,552 222,618 144,692"
+              points="58,608 160,536 236,618 144,712"
               fill="transparent"
               pointerEvents={interactive ? 'all' : 'none'}
               role="button"
               tabIndex={interactive ? 0 : -1}
-              aria-label="左翼手腕装置"
+              aria-label={ui.cover.crowLimiterLeftAria}
               className={`${hotspotCursor} pointer-events-auto focus:outline-none`}
               onClick={(e) => {
                 e.stopPropagation()
@@ -498,12 +508,12 @@ export function CrowCharacter({
           <RigBone cx={585} cy={535} animate={rightWingAnimate} transition={wingTransition}>
             <image href={wingRightImg} width="815" height="1116" className="pointer-events-none" />
             <polygon
-              points="612,566 698,528 740,658 642,698"
+              points="602,554 714,512 758,666 638,714"
               fill="transparent"
               pointerEvents={interactive ? 'all' : 'none'}
               role="button"
               tabIndex={interactive ? 0 : -1}
-              aria-label="右翼手腕装置"
+              aria-label={ui.cover.crowLimiterRightAria}
               className={`${hotspotCursor} pointer-events-auto focus:outline-none`}
               onClick={(e) => {
                 e.stopPropagation()
@@ -518,12 +528,12 @@ export function CrowCharacter({
 
           {/* Bone-locked brown leather satchel pouch hotspot */}
           <polygon
-            points="456,634 614,622 636,778 474,796"
+            points="444,620 624,610 648,790 462,810"
             fill="transparent"
             pointerEvents={interactive ? 'all' : 'none'}
             role="button"
             tabIndex={interactive ? 0 : -1}
-            aria-label="棕色斜挎包"
+            aria-label={ui.cover.crowSatchelAria}
             className={`${hotspotCursor} pointer-events-auto focus:outline-none`}
             onClick={(e) => {
               e.stopPropagation()

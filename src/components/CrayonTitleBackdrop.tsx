@@ -131,33 +131,33 @@ export function CrayonTitleBackdrop({
             </feMerge>
           </filter>
 
-          {/* Lighter charcoal crayon texture for smaller cartoon subtitle */}
+          {/* Wax-crayon texture for cartoon French subtitle "le Corbeau" */}
           <filter
             id="crayon-subtitle-fine"
-            x="-8%"
-            y="-22%"
-            width="116%"
-            height="144%"
+            x="-10%"
+            y="-26%"
+            width="120%"
+            height="152%"
             colorInterpolationFilters="sRGB"
           >
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.095 0.12"
-              numOctaves={2}
+              baseFrequency="0.088 0.115"
+              numOctaves={3}
               seed={17}
               result="edgeNoise"
             />
             <feDisplacementMap
               in="SourceGraphic"
               in2="edgeNoise"
-              scale={2.2}
+              scale={2.85}
               xChannelSelector="R"
               yChannelSelector="G"
               result="roughShape"
             />
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.62"
+              baseFrequency="0.56"
               numOctaves={2}
               seed={31}
               result="tooth"
@@ -169,7 +169,7 @@ export function CrayonTitleBackdrop({
                 0 0 0 0 0
                 0 0 0 0 0
                 0 0 0 0 0
-                0 0 0 2.7 -0.78
+                0 0 0 3.2 -0.96
               "
               result="toothMask"
             />
@@ -180,7 +180,7 @@ export function CrayonTitleBackdrop({
               result="waxPeaks"
             />
             <feComponentTransfer in="roughShape" result="waxCore">
-              <feFuncA type="linear" slope="0.6" />
+              <feFuncA type="linear" slope="0.55" />
             </feComponentTransfer>
             <feMerge>
               <feMergeNode in="waxCore" />
@@ -233,7 +233,11 @@ export function CrayonTitleBackdrop({
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d={LE_CORBEAU_PATH} strokeWidth="5.8" />
+          {/* Dry-crayon offset under-stroke for extra wax warmth */}
+          <g transform="translate(1.4, 1.5)" opacity="0.38">
+            <path d={LE_CORBEAU_PATH} strokeWidth="4.6" />
+          </g>
+          <path d={LE_CORBEAU_PATH} strokeWidth="6.8" />
         </motion.g>
       </svg>
     </motion.div>

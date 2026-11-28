@@ -13,7 +13,7 @@ interface CrowSpeechBubbleProps {
 export function CrowSpeechBubble({ bubble }: CrowSpeechBubbleProps) {
   return (
     <div
-      className="pointer-events-none absolute -top-9 left-1/2 z-30 w-max max-w-[min(80vw,260px)] -translate-x-1/2 sm:-top-4 sm:left-[72%] sm:translate-x-0"
+      className="pointer-events-none absolute -top-6 left-1/2 z-30 w-max max-w-[min(86vw,260px)] -translate-x-1/2 sm:-top-4 sm:left-[72%] sm:translate-x-0"
       aria-live="polite"
     >
       <AnimatePresence mode="wait">

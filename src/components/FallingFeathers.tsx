@@ -169,7 +169,7 @@ export function IntroFallingFeathers({ replayKey }: { replayKey: number }) {
   return (
     <div
       key={replayKey}
-      className="pointer-events-none fixed inset-0 z-20 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
       aria-hidden="true"
     >
       {INTRO_FEATHERS.map((f) => (

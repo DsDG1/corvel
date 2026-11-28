@@ -1,10 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import '@fontsource/caveat-brush/latin-400.css'
+import '@fontsource/caveat-brush/latin-ext-400.css'
 import './index.css'
 import App from './App.tsx'
+import { LocaleProvider } from './i18n/LocaleContext'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <LocaleProvider>
+      <App />
+    </LocaleProvider>
   </StrictMode>,
 )

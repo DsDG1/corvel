@@ -1,29 +1,22 @@
 import { motion } from 'motion/react'
+import paperGrainImg from '../assets/paper-grain.png'
 
 export function PaperBackdrop() {
   return (
     <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-      {/* Fine organic cotton sketchbook paper grain + shared crayon feather filter */}
-      <svg className="h-full w-full opacity-[0.34] mix-blend-multiply">
+      {/* Static seamless cotton sketchbook paper grain tile (zero runtime feTurbulence overhead) */}
+      <div
+        className="absolute inset-0 opacity-[0.42] mix-blend-multiply"
+        style={{
+          backgroundImage: `url(${paperGrainImg})`,
+          backgroundRepeat: 'repeat',
+          backgroundSize: '128px 128px',
+        }}
+      />
+
+      {/* Shared SVG filter definitions for desktop hand-inked frames, crayons & feathers */}
+      <svg className="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true">
         <defs>
-          <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.82"
-              numOctaves={4}
-              stitchTiles="stitch"
-              result="noise"
-            />
-            <feColorMatrix
-              type="matrix"
-              values="
-                0 0 0 0 0.42
-                0 0 0 0 0.38
-                0 0 0 0 0.33
-                0 0 0 0.16 0
-              "
-            />
-          </filter>
           <filter id="crayon-feather-edge" x="-20%" y="-20%" width="140%" height="140%">
             <feTurbulence
               type="fractalNoise"
@@ -34,8 +27,153 @@ export function PaperBackdrop() {
             />
             <feDisplacementMap in="SourceGraphic" in2="n" scale={2.4} />
           </filter>
+          {/* Shared BD d'auteur charcoal/pen frame irregularity filter */}
+          <filter id="bd-ink-frame" x="-4%" y="-4%" width="108%" height="108%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.032 0.048"
+              numOctaves={3}
+              seed={14}
+              result="inkNoise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="inkNoise"
+              scale={2.1}
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+          {/* Slightly rougher dry-crayon filter for stamps, sketches, and small accents */}
+          <filter id="bd-crayon-accent" x="-12%" y="-12%" width="124%" height="124%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.09"
+              numOctaves={2}
+              seed={29}
+              result="crayonNoise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="crayonNoise"
+              scale={2.8}
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+          {/* Wax-crayon pigment + cotton-paper tooth texture for French display titles */}
+          <filter
+            id="bd-crayon-text"
+            x="-8%"
+            y="-20%"
+            width="116%"
+            height="140%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.11 0.15"
+              numOctaves={2}
+              seed={19}
+              result="edgeNoise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="edgeNoise"
+              scale={1.45}
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="waxyEdge"
+            />
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.62"
+              numOctaves={2}
+              seed={37}
+              result="paperTooth"
+            />
+            <feColorMatrix
+              in="paperTooth"
+              type="matrix"
+              values="
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 2.7 -0.78
+              "
+              result="toothMask"
+            />
+            <feComposite
+              in="waxyEdge"
+              in2="toothMask"
+              operator="in"
+              result="waxPeaks"
+            />
+            <feComponentTransfer in="waxyEdge" result="waxCore">
+              <feFuncA type="linear" slope="0.68" />
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode in="waxCore" />
+              <feMergeNode in="waxPeaks" />
+            </feMerge>
+          </filter>
+          {/* Lighter dry-crayon edge & grain for smaller French labels and folios */}
+          <filter
+            id="bd-crayon-text-fine"
+            x="-10%"
+            y="-24%"
+            width="120%"
+            height="148%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.14 0.18"
+              numOctaves={2}
+              seed={41}
+              result="edgeNoise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="edgeNoise"
+              scale={0.85}
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="waxyEdge"
+            />
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.72"
+              numOctaves={2}
+              seed={53}
+              result="paperTooth"
+            />
+            <feColorMatrix
+              in="paperTooth"
+              type="matrix"
+              values="
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 2.2 -0.58
+              "
+              result="toothMask"
+            />
+            <feComposite
+              in="waxyEdge"
+              in2="toothMask"
+              operator="in"
+              result="waxPeaks"
+            />
+            <feComponentTransfer in="waxyEdge" result="waxCore">
+              <feFuncA type="linear" slope="0.8" />
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode in="waxCore" />
+              <feMergeNode in="waxPeaks" />
+            </feMerge>
+          </filter>
         </defs>
-        <rect width="100%" height="100%" filter="url(#paper-grain)" />
       </svg>
 
       {/* Soft warm inner vignette */}
